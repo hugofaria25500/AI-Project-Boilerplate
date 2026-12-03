@@ -1,0 +1,20 @@
+# Architecture Decision Records (ADRs)
+
+An ADR records **one technical decision**: the context, the options, what we chose and why.
+They answer the question *"why is it done this way?"* months later.
+
+## When to write one
+- Adding a new kind of library or tool.
+- Introducing or changing a pattern or architecture.
+- Deviating from a rule in `.claude/rules/`.
+
+Use the `/new-adr` skill or copy [_template.md](_template.md).
+
+## Rules
+- Numbered in order, never renumbered or deleted.
+- An accepted ADR isn't rewritten — a new ADR **supersedes** it.
+
+## Index
+| # | Title | Status |
+|---|---|---|
+| [0001](0001-baseline-stack-and-conventions.md) | Baseline stack and conventions | Accepted |
