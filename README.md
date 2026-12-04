@@ -13,14 +13,25 @@ A full-stack starting point built for **AI-assisted development**: the stack is 
 | Infra | Docker · Docker Compose · GitHub Actions |
 
 > **Status:** under construction, built in phases.
-> ✅ Phase 1 — rules, AI setup and docs · ✅ Phase 2 — backend · ✅ Phase 3 — frontend · ⏳ Phase 4 — Docker, CI, E2E · ⏳ Phase 5 — end-to-end verification
+> ✅ Phase 1 — rules, AI setup and docs · ✅ Phase 2 — backend · ✅ Phase 3 — frontend · ✅ Phase 4 — Docker, CI, E2E · ⏳ Phase 5 — end-to-end verification
 
 ## Prerequisites
 - Java 25, Node 24 + pnpm, Docker Desktop, Git
 - [Claude Code](https://docs.claude.com/en/docs/claude-code)
 
 ## Quick start
-_Filled in once phases 2–4 are done._
+```bash
+pnpm install                    # once: installs the git hooks (format, lint, commit message)
+docker compose up --build       # database + API + web app
+```
+Open http://localhost:3000 and log in with **demo@example.com / Password123!**
+
+| Next | |
+|---|---|
+| Work with hot reload | [Docker guide](docs/guides/docker.md#pick-a-mode) |
+| Backend details | [backend/README.md](backend/README.md) |
+| Frontend details | [frontend/README.md](frontend/README.md) |
+| What CI checks | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
 ## Starting a new project from this boilerplate
 ```bash

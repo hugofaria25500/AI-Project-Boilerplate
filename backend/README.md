@@ -7,7 +7,8 @@ Rules: [backend-java](../.claude/rules/backend-java.md) · [API](../.claude/rule
 
 | What | Command |
 |---|---|
-| Everything with Docker (recommended) | `docker compose up` from the repo root |
+| Everything with Docker | `docker compose up --build` from the repo root ([Docker guide](../docs/guides/docker.md)) |
+| Database only, for running the API locally | `docker compose up -d db` |
 | Only the API (needs a PostgreSQL on `localhost:5432`) | `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` |
 | All tests + format/style checks + coverage | `./mvnw verify` (needs Docker running) |
 | Only unit tests (fast, no Docker) | `./mvnw test` |

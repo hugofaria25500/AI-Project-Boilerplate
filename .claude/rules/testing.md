@@ -12,7 +12,7 @@
 | BE unit | JUnit 5 + Mockito + AssertJ | Services, mappers, validators — no Spring context | `backend/src/test/.../<feature>/*Test.java` |
 | BE integration | `@SpringBootTest` + Testcontainers (real PostgreSQL) + MockMvc | Controllers end-to-end through DB, security rules, migrations | `*IT.java` |
 | FE unit/component | Vitest + Testing Library + MSW (fake API in `src/test/msw/`) | Hooks, utils, components, pages through the real router | next to the file: `X.test.tsx` |
-| E2E | Playwright | Critical user journeys only (login, main CRUD) | `frontend/e2e/` |
+| E2E | Playwright against the Docker stack | Critical user journeys only (login, main CRUD). Each test registers its own user. | `frontend/e2e/` |
 
 Never use H2 or an in-memory DB as a PostgreSQL substitute — use Testcontainers.
 

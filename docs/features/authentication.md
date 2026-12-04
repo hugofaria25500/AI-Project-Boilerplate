@@ -43,7 +43,7 @@ Login and register pages; silent refresh on app start; redirect to login on sess
 - Unit: `AuthServiceTest`, `RefreshTokenServiceTest`, `UserServiceTest`.
 - Integration: `AuthControllerIT`, `UserControllerIT`.
 - Frontend: `LoginPage.test.tsx`, `RegisterPage.test.tsx`, `RequireAuth.test.tsx`, `http-client.test.ts`.
-- E2E: login journey (phase 4).
+- E2E: `frontend/e2e/auth.spec.ts` (register, login, session survives reload, logout, wrong credentials).
 
 ## 10. Out of scope
 Password reset, email verification, MFA, social login, rate limiting.

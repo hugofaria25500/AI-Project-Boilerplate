@@ -44,6 +44,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    // Unit/component tests live next to the code; e2e/ is Playwright's (pnpm e2e).
+    include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
     css: false,
     // Node's fetch needs absolute URLs; the fake API (MSW) answers on any origin.
