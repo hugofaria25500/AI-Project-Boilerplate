@@ -51,6 +51,7 @@ CLAUDE.md     Briefing Claude reads at the start of every session
 ```
 
 ## Learn more
+- [How it all works](docs/guides/how-it-works.md) — guided tour of every technology and why it was chosen
 - [docs/README.md](docs/README.md) — documentation index
 - [Development workflow](docs/guides/development-workflow.md) — how features and fixes are built
 - [AI setup](docs/guides/ai-setup.md) — how rules, agents, skills and hooks work
