@@ -11,8 +11,10 @@ void i18n
     defaultNS,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: SUPPORTED_LANGUAGES,
-    // "en-US" in the browser → "en"; anything unsupported → pt-PT.
-    nonExplicitSupportedLngs: true,
+    // The browser language is matched to the closest supported one: "en-US" → "en",
+    // "pt" / "pt-BR" → "pt-PT"; anything else → fallbackLng. Don't add
+    // `nonExplicitSupportedLngs`: it reduces "pt-PT" to "pt", which isn't in the list, so the UI
+    // would show raw keys (see i18n.test.ts).
     detection: {
       order: ['localStorage', 'navigator'],
       lookupLocalStorage: 'language',
