@@ -24,7 +24,8 @@ Read [docs/adr/0001-baseline-stack-and-conventions.md](docs/adr/0001-baseline-st
 
 | Task | Command |
 |---|---|
-| Start everything (dev) | `docker compose up` |
+| Repo setup, once (git hooks) | `pnpm install` (repo root) |
+| Start everything (dev) | `docker compose up --build` → http://localhost:3000 (see `docs/guides/docker.md`) |
 | Backend run (local, needs PostgreSQL) | `cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` |
 | Backend tests + checks | `cd backend && ./mvnw verify` (needs Docker for Testcontainers; also exports `docs/api/openapi.json`) |
 | Backend format | `cd backend && ./mvnw spotless:apply` |
@@ -32,7 +33,8 @@ Read [docs/adr/0001-baseline-stack-and-conventions.md](docs/adr/0001-baseline-st
 | Frontend tests | `cd frontend && pnpm test` |
 | Frontend lint / types | `cd frontend && pnpm lint && pnpm typecheck` |
 | Regenerate API client | `cd frontend && pnpm api:generate` (reads `docs/api/openapi.json`) |
-| E2E tests | `cd frontend && pnpm e2e` |
+| E2E tests | `docker compose up -d --build --wait` then `cd frontend && pnpm e2e` |
+| Production-like stack | `docker compose -f compose.prod.yml up -d --build` (needs `.env`) |
 
 ## How work is done
 

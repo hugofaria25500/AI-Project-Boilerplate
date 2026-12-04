@@ -5,15 +5,16 @@ Rules: [frontend-react](../.claude/rules/frontend-react.md) · [styling & design
 
 ## Run it
 
-| What                                    | Command                                        |
-| --------------------------------------- | ---------------------------------------------- |
-| Install                                 | `pnpm install`                                 |
-| Dev server (needs the backend on :8080) | `pnpm dev` → http://localhost:5173             |
-| Tests                                   | `pnpm test` (watch mode: `pnpm test:watch`)    |
-| Coverage (80% gate on logic)            | `pnpm coverage`                                |
-| Lint / types / format                   | `pnpm lint` · `pnpm typecheck` · `pnpm format` |
-| Production build                        | `pnpm build` → `dist/`                         |
-| Regenerate the API client               | `pnpm api:generate`                            |
+| What                                                                       | Command                                        |
+| -------------------------------------------------------------------------- | ---------------------------------------------- |
+| Install                                                                    | `pnpm install`                                 |
+| Dev server (needs the backend on :8080: `docker compose up -d db backend`) | `pnpm dev` → http://localhost:5173             |
+| Tests                                                                      | `pnpm test` (watch mode: `pnpm test:watch`)    |
+| Coverage (80% gate on logic)                                               | `pnpm coverage`                                |
+| Lint / types / format                                                      | `pnpm lint` · `pnpm typecheck` · `pnpm format` |
+| Production build                                                           | `pnpm build` → `dist/`                         |
+| E2E tests (stack running: `docker compose up -d --build --wait`)           | `pnpm e2e` (first time: `pnpm e2e:install`)    |
+| Regenerate the API client                                                  | `pnpm api:generate`                            |
 
 Log in with the dev demo account: **demo@example.com / Password123!**
 

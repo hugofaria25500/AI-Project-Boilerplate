@@ -54,6 +54,7 @@ git push -u origin feat/project-archiving   # then open the PR
 ```
 
 - Commit format: `type(scope): summary` → see [.claude/rules/git.md](../../.claude/rules/git.md).
+- Git hooks (installed by `pnpm install` at the repo root) format and lint your staged files and check the commit message on every commit. If a hook fails, fix the problem and commit again.
 - The PR template has the checklist. CI must be green to merge. Squash-merge into `main`.
 
 ## Definition of done

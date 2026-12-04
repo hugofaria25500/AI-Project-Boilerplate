@@ -7,6 +7,7 @@ Start here. Everything is short and linked — read only what you need.
 |---|---|
 | [Development workflow](guides/development-workflow.md) | You're about to build a feature or fix a bug |
 | [AI setup](guides/ai-setup.md) | You want to understand or change how Claude is configured (rules, agents, skills, hooks) |
+| [Docker](guides/docker.md) | You want to run the app, a part of it, or the production stack |
 
 ## Code areas
 | | |

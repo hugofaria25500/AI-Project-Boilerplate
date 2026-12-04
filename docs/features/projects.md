@@ -54,7 +54,7 @@ List page (search, status filter, pagination, empty state), create/edit dialog, 
 - Unit: `ProjectServiceTest`.
 - Integration: `ProjectControllerIT` (security, ownership, validation, filters, paging, locking, archive).
 - Frontend: `ProjectListPage.test.tsx`, `useProjectFilters.test.tsx`, `schemas.test.ts`.
-- E2E: create/edit/archive journey (phase 4).
+- E2E: `frontend/e2e/projects.spec.ts` (create/edit/archive/delete, duplicate name, search in URL, users only see their own projects).
 
 ## 10. Out of scope
 Sharing projects with other users, project members, soft delete.

@@ -84,6 +84,13 @@ export default defineConfig([
     },
   },
 
+  // Playwright: fixtures call `use()` (not a React hook) and need `{}` when they use no other fixture.
+  {
+    files: ['e2e/**'],
+    languageOptions: { globals: globals.node },
+    rules: { 'react-hooks/rules-of-hooks': 'off', 'no-empty-pattern': 'off' },
+  },
+
   // Config files run in Node.
   {
     files: ['*.config.{js,ts}'],
