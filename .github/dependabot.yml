@@ -24,13 +24,24 @@ updates:
       - dependency-name: "@eslint/js"
         update-types: [version-update:semver-major]
 
+  # Major versions of runtimes and the database are upgraded by hand, on purpose:
+  # - Node and Java: stay on LTS releases (Node 24, Java 25), not every new major.
+  # - PostgreSQL: a major upgrade needs a data migration (pg_upgrade or dump/restore).
   - package-ecosystem: docker
     directories: [/infra/backend, /infra/frontend]
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
+      - dependency-name: eclipse-temurin
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

@@ -34,11 +34,12 @@ Open http://localhost:3000 and log in with **demo@example.com / Password123!**
 
 ## Starting a new project from this boilerplate
 ```bash
-git clone <this-repo> my-project
+gh repo create my-project --template hugofaria25500/AI-Project-Boilerplate --private --clone
 cd my-project
 claude
 > /init-project my-project com.mycompany.myproject
 ```
+Then follow the [new project checklist](docs/guides/new-project.md) (GitHub settings, first feature, tips).
 
 ## Repository layout
 ```
