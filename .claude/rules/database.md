@@ -16,7 +16,7 @@ paths:
   - Adding a `NOT NULL` column → add nullable, backfill, then set `NOT NULL` (or give a default).
   - Renaming/dropping columns used by running code → expand/contract over two releases.
 - Large tables: create indexes with `CREATE INDEX CONCURRENTLY` in a separate migration (and `-- flyway:executeInTransaction=false`).
-- Seed/demo data goes in `db/seed/` loaded only in the `dev` profile, never in versioned migrations.
+- Seed/demo data goes in `devdata/DevDataSeeder` (runs only in the `dev` profile), never in versioned migrations.
 
 ## Naming
 | Object | Convention | Example |

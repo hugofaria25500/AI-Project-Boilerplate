@@ -24,6 +24,9 @@ if (/\.(pem|key|p12|jks)$/i.test(name)) {
 if (rel.startsWith('frontend/src/api/generated/')) {
   deny('Generated API client. Change the backend contract and run `pnpm api:generate` (see /sync-api).');
 }
+if (rel === 'docs/api/openapi.json') {
+  deny('Generated API contract. Change the backend controllers/DTOs and run `./mvnw verify` to regenerate it.');
+}
 
 // 3. Lockfiles: change them via the package manager.
 if (name === 'pnpm-lock.yaml' || name === 'package-lock.json') {

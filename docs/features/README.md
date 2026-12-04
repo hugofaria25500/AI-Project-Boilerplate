@@ -8,4 +8,5 @@ Status flow: `Draft` → `Approved` → `Implemented`.
 ## Index
 | Feature | Status |
 |---|---|
-| _(none yet — the reference `project` feature is added in phase 2)_ | |
+| [Authentication](authentication.md) | Implemented |
+| [Projects](projects.md) — **reference feature** | Implemented |

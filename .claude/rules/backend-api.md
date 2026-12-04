@@ -60,14 +60,17 @@ Every error response has `Content-Type: application/problem+json`:
   ]
 }
 ```
-- `code` is stable and machine-readable (the frontend maps it to an i18n key). Format: `<feature>.<reason>` in dot.case.
+- `code` is stable and machine-readable (the frontend maps it to an i18n key). Format: dot-separated segments in camelCase: `project.notFound`, `auth.invalidCredentials`, `project.name.required`.
+- Throw a subclass of `NotFoundException` / `ConflictException` / `BusinessRuleException` / `UnauthorizedException` (in `shared/error`) with its code. Generic codes already exist: `validation.failed`, `resource.stale`, `resource.conflict`, `request.invalidSort`, `auth.unauthorized`, `auth.forbidden`, `server.error`.
+- Bean Validation `message` = the error code (`@NotBlank(message = "project.name.required")`).
 - `errors` only for validation failures.
 - Never leak internals (stack traces, SQL, class names).
 
 ## OpenAPI (code-first contract)
 - springdoc generates the spec at `/v3/api-docs`; Swagger UI at `/swagger-ui.html` (dev only).
 - Every controller has `@Tag`; every endpoint has `@Operation(summary = ...)` and documented error responses.
-- The frontend client is **generated** from this spec (`pnpm api:generate`). After changing any endpoint or DTO, regenerate and commit the client in the same PR.
+- `./mvnw verify` exports the spec to **`docs/api/openapi.json`** (committed). It is the contract file: its diff in a PR shows exactly how the API changed.
+- The frontend client is **generated** from that file (`pnpm api:generate`). After changing any endpoint or DTO, run `./mvnw verify`, regenerate the client and commit both in the same PR.
 - A breaking change to an existing endpoint requires bumping the version or an explicit, documented migration.
 
 ## Idempotency & safety

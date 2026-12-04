@@ -18,3 +18,4 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | # | Title | Status |
 |---|---|---|
 | [0001](0001-baseline-stack-and-conventions.md) | Baseline stack and conventions | Accepted |
+| [0002](0002-authentication-with-jwt-and-rotating-refresh-tokens.md) | Authentication with JWT and rotating refresh tokens | Accepted |

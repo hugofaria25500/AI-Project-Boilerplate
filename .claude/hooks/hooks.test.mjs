@@ -75,6 +75,7 @@ test('protect-files: blocks secrets, generated code and lockfiles', () => {
     'backend/.env.local',
     'infra/certs/server.key',
     'frontend/src/api/generated/model.ts',
+    'docs/api/openapi.json',
     'frontend/pnpm-lock.yaml',
   ]) {
     assert.equal(edit(path.join(projectDir, f)), 'deny', f);
