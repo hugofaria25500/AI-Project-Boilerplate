@@ -12,7 +12,7 @@ To rebrand a project, change the tokens — never hunt for hardcoded values in c
 **No hardcoded design values in components.** No hex colors, no `px` values, no arbitrary Tailwind values (`w-[37px]`, `text-[#333]`), no inline styles. If a value is missing, add a token.
 
 ## Colors (semantic tokens)
-Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-600`).
+Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-600`). Values are OKLCH in `globals.css`, with the Tailwind color they come from in a comment.
 
 | Token | Use for |
 |---|---|
@@ -27,9 +27,10 @@ Use the **semantic** name, never the raw palette (`bg-primary`, not `bg-indigo-6
 | `border`, `input`, `ring` | Borders, input borders, focus ring |
 
 Base palette: **zinc** neutrals + one brand color. Every token has a light and a dark value (`.dark` class on `<html>`).
+Status badges: `<Badge variant="success" | "warning" | "secondary" | "destructive">`.
 
 ## Typography
-- **UI font:** Inter (variable). **Code/numbers in tables:** JetBrains Mono.
+- **UI font:** Inter (variable). **Code/numbers in tables:** JetBrains Mono. Both self-hosted via `@fontsource-variable` (no external font requests).
 - Use only this scale (Tailwind defaults):
 
 | Use | Class |

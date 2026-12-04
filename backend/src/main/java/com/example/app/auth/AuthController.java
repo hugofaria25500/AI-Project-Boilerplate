@@ -34,7 +34,7 @@ class AuthController {
     this.cookies = cookies;
   }
 
-  @Operation(summary = "Create an account and log in")
+  @Operation(operationId = "register", summary = "Create an account and log in")
   @ApiResponse(responseCode = "201", description = "Account created")
   @ApiResponse(responseCode = "400", description = "Invalid input")
   @ApiResponse(responseCode = "409", description = "Email already used")
@@ -46,7 +46,7 @@ class AuthController {
         .body(result.response());
   }
 
-  @Operation(summary = "Log in with email and password")
+  @Operation(operationId = "login", summary = "Log in with email and password")
   @ApiResponse(responseCode = "200", description = "Logged in")
   @ApiResponse(responseCode = "401", description = "Invalid credentials")
   @PostMapping("/login")
@@ -54,7 +54,9 @@ class AuthController {
     return withCookie(service.login(request));
   }
 
-  @Operation(summary = "Get a new access token using the refresh-token cookie")
+  @Operation(
+      operationId = "refreshSession",
+      summary = "Get a new access token using the refresh-token cookie")
   @ApiResponse(responseCode = "200", description = "New tokens issued")
   @ApiResponse(responseCode = "401", description = "Refresh token missing, expired or revoked")
   @PostMapping("/refresh")
@@ -66,7 +68,9 @@ class AuthController {
     return withCookie(service.refresh(token));
   }
 
-  @Operation(summary = "Log out: revoke the refresh token and clear the cookie")
+  @Operation(
+      operationId = "logout",
+      summary = "Log out: revoke the refresh token and clear the cookie")
   @ApiResponse(responseCode = "204", description = "Logged out")
   @PostMapping("/logout")
   ResponseEntity<Void> logout(

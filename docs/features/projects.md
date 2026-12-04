@@ -44,7 +44,7 @@ Users organize their work in projects they own.
 | DELETE | /api/v1/projects/{id} | 204 | 401, 404 |
 
 ## 7. UI
-List page (search, status filter, pagination, empty state), create/edit dialog, archive and delete with confirmation. (Phase 3.)
+List page (search, status filter, pagination, empty state), create/edit dialog, archive and delete with confirmation (`features/projects`).
 
 ## 8. Edge cases & errors
 - Two tabs editing the same project → second save gets 409 `resource.stale`.
@@ -53,6 +53,7 @@ List page (search, status filter, pagination, empty state), create/edit dialog, 
 ## 9. Tests
 - Unit: `ProjectServiceTest`.
 - Integration: `ProjectControllerIT` (security, ownership, validation, filters, paging, locking, archive).
+- Frontend: `ProjectListPage.test.tsx`, `useProjectFilters.test.tsx`, `schemas.test.ts`.
 - E2E: create/edit/archive journey (phase 4).
 
 ## 10. Out of scope

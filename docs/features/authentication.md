@@ -33,7 +33,7 @@ All auth endpoints are public. `GET /users/me` requires a valid access token.
 | GET | /api/v1/users/me | 200 | 401 |
 
 ## 7. UI
-Login and register pages; silent refresh on app start; redirect to login on session expiry. (Phase 3.)
+Login and register pages; silent refresh on app start; redirect to login on session expiry (`features/auth`, `app/RequireAuth.tsx`).
 
 ## 8. Edge cases & errors
 - Reused refresh token → family revoked → 401.
@@ -42,6 +42,7 @@ Login and register pages; silent refresh on app start; redirect to login on sess
 ## 9. Tests
 - Unit: `AuthServiceTest`, `RefreshTokenServiceTest`, `UserServiceTest`.
 - Integration: `AuthControllerIT`, `UserControllerIT`.
+- Frontend: `LoginPage.test.tsx`, `RegisterPage.test.tsx`, `RequireAuth.test.tsx`, `http-client.test.ts`.
 - E2E: login journey (phase 4).
 
 ## 10. Out of scope

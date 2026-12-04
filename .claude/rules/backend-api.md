@@ -68,7 +68,7 @@ Every error response has `Content-Type: application/problem+json`:
 
 ## OpenAPI (code-first contract)
 - springdoc generates the spec at `/v3/api-docs`; Swagger UI at `/swagger-ui.html` (dev only).
-- Every controller has `@Tag`; every endpoint has `@Operation(summary = ...)` and documented error responses.
+- Every controller has `@Tag`; every endpoint has `@Operation(operationId = "<verb><Resource>", summary = ...)` and documented error responses. The `operationId` becomes the generated frontend function/hook name (`listProjects` → `useListProjects`), so it must be unique and descriptive.
 - `./mvnw verify` exports the spec to **`docs/api/openapi.json`** (committed). It is the contract file: its diff in a PR shows exactly how the API changed.
 - The frontend client is **generated** from that file (`pnpm api:generate`). After changing any endpoint or DTO, run `./mvnw verify`, regenerate the client and commit both in the same PR.
 - A breaking change to an existing endpoint requires bumping the version or an explicit, documented migration.
