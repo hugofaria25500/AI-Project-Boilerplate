@@ -20,7 +20,7 @@ class UserController {
     this.service = service;
   }
 
-  @Operation(summary = "Get the profile of the authenticated user")
+  @Operation(operationId = "getCurrentUser", summary = "Get the profile of the authenticated user")
   @GetMapping("/me")
   UserResponse me(@CurrentUserId UUID userId) {
     return service.getProfile(userId);

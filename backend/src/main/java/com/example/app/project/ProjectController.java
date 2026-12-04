@@ -40,7 +40,7 @@ class ProjectController {
     this.service = service;
   }
 
-  @Operation(summary = "List the current user's projects")
+  @Operation(operationId = "listProjects", summary = "List the current user's projects")
   @ApiResponse(responseCode = "200", description = "A page of projects")
   @GetMapping
   PageResponse<ProjectResponse> list(
@@ -55,7 +55,7 @@ class ProjectController {
     return service.list(userId, status, q, pageable);
   }
 
-  @Operation(summary = "Get one project")
+  @Operation(operationId = "getProject", summary = "Get one project")
   @ApiResponse(responseCode = "200", description = "The project")
   @ApiResponse(responseCode = "404", description = "Not found or not yours")
   @GetMapping("/{id}")
@@ -63,7 +63,7 @@ class ProjectController {
     return service.get(id, userId);
   }
 
-  @Operation(summary = "Create a project")
+  @Operation(operationId = "createProject", summary = "Create a project")
   @ApiResponse(responseCode = "201", description = "Created")
   @ApiResponse(responseCode = "400", description = "Invalid input")
   @ApiResponse(responseCode = "409", description = "Name already used")
@@ -74,7 +74,7 @@ class ProjectController {
     return ResponseEntity.created(URI.create("/api/v1/projects/" + created.id())).body(created);
   }
 
-  @Operation(summary = "Update a project")
+  @Operation(operationId = "updateProject", summary = "Update a project")
   @ApiResponse(responseCode = "200", description = "Updated")
   @ApiResponse(responseCode = "400", description = "Invalid input")
   @ApiResponse(responseCode = "404", description = "Not found or not yours")
@@ -88,7 +88,7 @@ class ProjectController {
     return service.update(id, userId, request);
   }
 
-  @Operation(summary = "Archive a project (makes it read-only)")
+  @Operation(operationId = "archiveProject", summary = "Archive a project (makes it read-only)")
   @ApiResponse(responseCode = "200", description = "Archived")
   @ApiResponse(responseCode = "404", description = "Not found or not yours")
   @PostMapping("/{id}/archive")
@@ -96,7 +96,7 @@ class ProjectController {
     return service.archive(id, userId);
   }
 
-  @Operation(summary = "Delete a project")
+  @Operation(operationId = "deleteProject", summary = "Delete a project")
   @ApiResponse(responseCode = "204", description = "Deleted")
   @ApiResponse(responseCode = "404", description = "Not found or not yours")
   @DeleteMapping("/{id}")

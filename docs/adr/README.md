@@ -19,3 +19,4 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 |---|---|---|
 | [0001](0001-baseline-stack-and-conventions.md) | Baseline stack and conventions | Accepted |
 | [0002](0002-authentication-with-jwt-and-rotating-refresh-tokens.md) | Authentication with JWT and rotating refresh tokens | Accepted |
+| [0003](0003-frontend-api-contract-and-tooling.md) | Frontend API contract, client generation and tooling versions | Accepted |

@@ -76,7 +76,7 @@
     },
     "/api/v1/auth/refresh" : {
       "post" : {
-        "operationId" : "refresh",
+        "operationId" : "refreshSession",
         "parameters" : [ {
           "in" : "cookie",
           "name" : "refresh_token",
@@ -164,7 +164,7 @@
     },
     "/api/v1/projects" : {
       "get" : {
-        "operationId" : "list",
+        "operationId" : "listProjects",
         "parameters" : [ {
           "description" : "Filter by status",
           "in" : "query",
@@ -231,7 +231,7 @@
         "tags" : [ "Projects" ]
       },
       "post" : {
-        "operationId" : "create",
+        "operationId" : "createProject",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -280,7 +280,7 @@
     },
     "/api/v1/projects/{id}" : {
       "delete" : {
-        "operationId" : "delete",
+        "operationId" : "deleteProject",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -302,7 +302,7 @@
         "tags" : [ "Projects" ]
       },
       "get" : {
-        "operationId" : "get",
+        "operationId" : "getProject",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -338,7 +338,7 @@
         "tags" : [ "Projects" ]
       },
       "put" : {
-        "operationId" : "update",
+        "operationId" : "updateProject",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -416,7 +416,7 @@
     },
     "/api/v1/projects/{id}/archive" : {
       "post" : {
-        "operationId" : "archive",
+        "operationId" : "archiveProject",
         "parameters" : [ {
           "in" : "path",
           "name" : "id",
@@ -454,7 +454,7 @@
     },
     "/api/v1/users/me" : {
       "get" : {
-        "operationId" : "me",
+        "operationId" : "getCurrentUser",
         "responses" : {
           "200" : {
             "content" : {
@@ -490,13 +490,14 @@
           "user" : {
             "$ref" : "#/components/schemas/UserResponse"
           }
-        }
+        },
+        "required" : [ "accessToken", "expiresIn", "tokenType", "user" ]
       },
       "CreateProjectRequest" : {
         "type" : "object",
         "properties" : {
           "description" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "maxLength" : 2000,
             "minLength" : 0
           },
@@ -549,7 +550,8 @@
             "type" : "integer",
             "format" : "int32"
           }
-        }
+        },
+        "required" : [ "content", "page", "size", "totalElements", "totalPages" ]
       },
       "ProjectResponse" : {
         "type" : "object",
@@ -559,7 +561,7 @@
             "format" : "date-time"
           },
           "description" : {
-            "type" : "string"
+            "type" : [ "string", "null" ]
           },
           "id" : {
             "type" : "string",
@@ -580,7 +582,8 @@
             "type" : "integer",
             "format" : "int64"
           }
-        }
+        },
+        "required" : [ "createdAt", "id", "name", "status", "updatedAt", "version" ]
       },
       "RegisterRequest" : {
         "type" : "object",
@@ -608,7 +611,7 @@
         "type" : "object",
         "properties" : {
           "description" : {
-            "type" : "string",
+            "type" : [ "string", "null" ],
             "maxLength" : 2000,
             "minLength" : 0
           },
@@ -645,7 +648,8 @@
             "type" : "string",
             "enum" : [ "USER", "ADMIN" ]
           }
-        }
+        },
+        "required" : [ "createdAt", "displayName", "email", "id", "role" ]
       }
     },
     "securitySchemes" : {

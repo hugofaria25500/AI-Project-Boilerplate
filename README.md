@@ -13,7 +13,7 @@ A full-stack starting point built for **AI-assisted development**: the stack is 
 | Infra | Docker · Docker Compose · GitHub Actions |
 
 > **Status:** under construction, built in phases.
-> ✅ Phase 1 — rules, AI setup and docs · ✅ Phase 2 — backend · ⏳ Phase 3 — frontend · ⏳ Phase 4 — Docker, CI, E2E · ⏳ Phase 5 — end-to-end verification
+> ✅ Phase 1 — rules, AI setup and docs · ✅ Phase 2 — backend · ✅ Phase 3 — frontend · ⏳ Phase 4 — Docker, CI, E2E · ⏳ Phase 5 — end-to-end verification
 
 ## Prerequisites
 - Java 25, Node 24 + pnpm, Docker Desktop, Git
