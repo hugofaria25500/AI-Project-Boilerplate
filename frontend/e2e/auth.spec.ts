@@ -47,3 +47,15 @@ test('wrong credentials show a generic error', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText('Wrong email or password.');
   await expect(page).toHaveURL(/\/login/);
 });
+
+test.describe('with a Portuguese browser', () => {
+  test.use({ locale: 'pt-PT' });
+
+  // Regression: pt-PT (the default language) once rendered raw translation keys.
+  test('the login page is in Portuguese', async ({ page }) => {
+    await page.goto('/login');
+
+    await expect(page.getByRole('heading', { name: 'Bem-vindo de volta' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Iniciar sessão' })).toBeVisible();
+  });
+});
