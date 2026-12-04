@@ -21,3 +21,4 @@ If any value is missing, ask for it. Also ask for: display name, brand color (he
 8. **Example feature:** ask whether to keep `project` as a reference or remove it. If removing, delete the backend package, its migration (only if the project has never been deployed), frontend feature, tests, i18n keys and E2E specs.
 9. **Verify:** `cd backend && ./mvnw verify`, `cd frontend && pnpm install && pnpm lint && pnpm typecheck && pnpm test`, `docker compose up -d --build --wait`, `cd frontend && pnpm e2e`, then open the app.
 10. Commit: `chore: initialize project <project-name> from boilerplate`.
+11. **GitHub settings** are not copied from a template: show the user section 3 of `docs/guides/new-project.md` (vulnerability alerts, branch protection, squash-merge) and offer to run it.
