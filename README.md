@@ -21,7 +21,6 @@ A full-stack starting point built for **AI-assisted development**: the stack is 
 
 ## Quick start
 ```bash
-pnpm install                    # once: installs the git hooks (format, lint, commit message)
 docker compose up --build       # database + API + web app
 ```
 Open http://localhost:3000 and log in with **demo@example.com / Password123!**

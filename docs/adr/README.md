@@ -20,4 +20,5 @@ Use the `/new-adr` skill or copy [_template.md](_template.md).
 | [0001](0001-baseline-stack-and-conventions.md) | Baseline stack and conventions | Accepted |
 | [0002](0002-authentication-with-jwt-and-rotating-refresh-tokens.md) | Authentication with JWT and rotating refresh tokens | Accepted |
 | [0003](0003-frontend-api-contract-and-tooling.md) | Frontend API contract, client generation and tooling versions | Accepted |
-| [0004](0004-containers-ci-and-git-hooks.md) | Containers, CI, git hooks and E2E | Accepted |
+| [0004](0004-containers-ci-and-git-hooks.md) | Containers, CI, git hooks and E2E | Accepted (partly superseded by 0005) |
+| [0005](0005-simplify-boilerplate-tooling.md) | Simplify the boilerplate tooling | Accepted |

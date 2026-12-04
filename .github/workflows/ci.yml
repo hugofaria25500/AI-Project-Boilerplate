@@ -1,14 +1,11 @@
 # CI for every pull request and every push to main. See .claude/rules/docker-ci.md.
-# Jobs only run when their area changed; `security` always runs.
-# The weekly run re-checks everything, so new vulnerabilities in unchanged code are found too.
+# Each job only runs when its area changed; `security` always runs.
 name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 6 * * 1" # Mondays 06:00 UTC
 
 permissions:
   contents: read
@@ -30,7 +27,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        if: github.event_name != 'schedule' # the weekly run checks everything
         id: filter
         with:
           filters: |
@@ -51,26 +47,9 @@ jobs:
               - 'infra/**'
               - 'compose.yml'
 
-  commit-message:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      # The PR title becomes the squash commit on main, so it must follow Conventional Commits.
-      - name: Check PR title
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: echo "$PR_TITLE" | pnpm exec commitlint
-
   backend:
     needs: changes
-    if: needs.changes.outputs.backend == 'true' || github.event_name == 'schedule'
+    if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -89,7 +68,7 @@ jobs:
 
   frontend:
     needs: changes
-    if: needs.changes.outputs.frontend == 'true' || github.event_name == 'schedule'
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -117,7 +96,7 @@ jobs:
 
   e2e:
     needs: changes
-    if: needs.changes.outputs.e2e == 'true' || github.event_name == 'schedule'
+    if: needs.changes.outputs.e2e == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -137,31 +116,6 @@ jobs:
         working-directory: frontend
       - run: pnpm e2e
         working-directory: frontend
-      # The images that were just tested: OS packages, the JRE and every backend jar.
-      # Names come from compose (they follow the compose project name, which /init-project changes).
-      - name: Built image names
-        id: images
-        run: |
-          echo "backend=$(docker compose config --images | grep -- '-backend$')" >> "$GITHUB_OUTPUT"
-          echo "frontend=$(docker compose config --images | grep -- '-frontend$')" >> "$GITHUB_OUTPUT"
-      - name: Image vulnerability scan (backend)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: image
-          image-ref: ${{ steps.images.outputs.backend }}
-          scanners: vuln
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
-      - name: Image vulnerability scan (frontend)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: image
-          image-ref: ${{ steps.images.outputs.frontend }}
-          scanners: vuln
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
       - name: Container logs
         if: failure()
         run: docker compose logs --no-color
@@ -180,14 +134,13 @@ jobs:
           fetch-depth: 0 # scan the whole history for secrets
       - name: Secret scan (gitleaks)
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner --verbose
-      # Known vulnerabilities in pnpm dependencies (lockfiles). HIGH/CRITICAL blocks the merge (security.md).
-      # Backend jars are scanned inside the built image (e2e job): resolving the pom here is very slow.
+      # Known vulnerabilities in the frontend dependencies (lockfile). HIGH/CRITICAL blocks the merge.
+      # Backend (Maven) dependencies are kept current by Dependabot.
       - name: Dependency scan (Trivy)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
-          scan-ref: .
-          skip-dirs: backend
+          scan-ref: frontend/pnpm-lock.yaml
           scanners: vuln
           severity: HIGH,CRITICAL
           ignore-unfixed: true

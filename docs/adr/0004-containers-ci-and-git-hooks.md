@@ -1,6 +1,6 @@
 # ADR 0004 — Containers, CI, git hooks and E2E
 
-- **Status:** Accepted
+- **Status:** Accepted — git hooks, image scans and the production compose file superseded by [ADR 0005](0005-simplify-boilerplate-tooling.md)
 - **Date:** 2026-12-04
 - **Amends:** [ADR 0001](0001-baseline-stack-and-conventions.md) (Docker, enforcement and security-scanning lines)
 

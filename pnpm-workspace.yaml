@@ -1,4 +1,0 @@
-# Root = repository tooling only (git hooks). The frontend has its own workspace in frontend/.
-allowBuilds:
-  # Not needed: the "prepare" script installs the git hooks explicitly.
-  simple-git-hooks: false

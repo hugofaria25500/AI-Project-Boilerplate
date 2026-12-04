@@ -9,7 +9,7 @@ Everything runs with Docker Compose. Ports and dev values work without a `.env` 
 | See the whole app | `docker compose up --build` | http://localhost:3000 |
 | Work on the **frontend** (hot reload) | `docker compose up -d db backend` then `cd frontend && pnpm dev` | http://localhost:5173 |
 | Work on the **backend** | `docker compose up -d db` then `cd backend && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev` (or run it from your IDE) | API on http://localhost:8080 |
-| Browse the database | `docker compose --profile tools up -d pgadmin` | http://localhost:5050 (`admin@example.com` / `admin`, DB password `app`) |
+| Browse the database | `docker compose up -d db`, then any client (IDE, DBeaver) | `localhost:5432`, database/user/password `app` |
 
 Demo login (dev profile): **demo@example.com / Password123!**
 Swagger UI (dev only): http://localhost:8080/swagger-ui.html
@@ -25,7 +25,7 @@ Swagger UI (dev only): http://localhost:8080/swagger-ui.html
 | Stop and **delete the database** | `docker compose down -v` |
 | Rebuild one image after a change | `docker compose up -d --build frontend` |
 
-Change a port: `APP_PORT=4000 docker compose up` (also `BACKEND_PORT`, `DB_PORT`, `PGADMIN_PORT`).
+Change a port: `APP_PORT=4000 docker compose up` (also `BACKEND_PORT`, `DB_PORT`).
 
 ## How it fits together
 
@@ -38,21 +38,17 @@ browser ──► frontend (nginx :8080 → host :3000)
 | File | What |
 |---|---|
 | `compose.yml` | Dev stack (dev profile, demo data, published ports) |
-| `compose.prod.yml` | Production-like stack (secrets from `.env`, only the frontend port published) |
 | `infra/backend/Dockerfile` | JDK build → JRE runtime, non-root |
 | `infra/frontend/Dockerfile` | Node build → nginx runtime, non-root |
 | `infra/nginx/` | SPA serving, `/api` proxy, security headers (CSP) |
 
-Why these choices: [ADR 0004](../adr/0004-containers-ci-and-git-hooks.md).
+Why these choices: [ADR 0004](../adr/0004-containers-ci-and-git-hooks.md) and [ADR 0005](../adr/0005-simplify-boilerplate-tooling.md).
 
 ## Production
-```bash
-cp .env.example .env      # then set real values: DB_PASSWORD, JWT_SECRET, CORS_ALLOWED_ORIGINS...
-docker compose -f compose.prod.yml up -d --build --wait
-```
-- Put an HTTPS reverse proxy or load balancer in front of `APP_PORT`; it handles TLS and HSTS.
-- Database and backend are not published to the host. Actuator runs on internal port 8081.
-- No demo data and no Swagger UI in production.
+The two images (`infra/backend`, `infra/frontend`) are production-ready; how to run them depends on where you deploy. What they need:
+- Backend: `SPRING_PROFILES_ACTIVE=prod` and every variable in [.env.example](../../.env.example) with real values. Actuator listens on internal port 8081 (`/actuator/health/readiness`).
+- Frontend: `API_UPSTREAM` = the backend URL (default `http://backend:8080`).
+- An HTTPS proxy or load balancer in front of the frontend; it handles TLS and HSTS.
 
 ## Troubleshooting
 | Symptom | Cause / fix |

@@ -32,6 +32,9 @@ class OpenApiContractIT extends IntegrationTest {
     assertThat(spec).contains("/api/v1/projects", "/api/v1/auth/login", "bearerAuth");
 
     Files.createDirectories(CONTRACT.getParent());
-    Files.writeString(CONTRACT, spec.strip() + "\n", StandardCharsets.UTF_8);
+    // The pretty printer uses the OS line separator; always write LF so the file is identical on
+    // Windows and in CI (otherwise git reports a change on every Windows run).
+    String normalized = spec.replace("\r\n", "\n").strip() + "\n";
+    Files.writeString(CONTRACT, normalized, StandardCharsets.UTF_8);
   }
 }

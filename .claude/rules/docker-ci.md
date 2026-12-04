@@ -9,7 +9,7 @@ paths:
 # Docker & CI rules
 
 ## Docker
-- Dev: `compose.yml` at the root starts everything. Prod: `compose.prod.yml` uses the production images.
+- `compose.yml` at the root starts the whole dev stack. The images are production-ready; how to deploy them is decided per project.
 - Production images are **multi-stage**: build stage (JDK/Node) → small runtime (`eclipse-temurin:25-jre-alpine` / `nginx-unprivileged` alpine). Not distroless: health checks need `wget` (ADR 0004).
 - Runtime stages run `apk upgrade --no-cache` to pick up OS security fixes.
 - Run as a **non-root** user. No secrets baked into images (`ARG`/`ENV` with secrets is forbidden) — inject at runtime.
@@ -18,10 +18,10 @@ paths:
 - Every service has a `healthcheck`; dependents use `depends_on: condition: service_healthy`. Health checks call `127.0.0.1`, not `localhost` (Alpine resolves it to IPv6 first).
 - Keep a `.dockerignore` next to each build context.
 - Dockerfiles live in `infra/<service>/`; the build context is the service folder.
-- Dev (`compose.yml`) works without `.env`: dev-only credentials are inline, ports overridable (`APP_PORT`...). Prod (`compose.prod.yml`) takes every secret from `.env` with `${VAR:?message}` so it fails fast.
+- `compose.yml` works without `.env`: dev-only credentials are inline, ports overridable (`APP_PORT`...). In production every secret comes from the environment.
 
 ## CI (GitHub Actions)
-- Workflows in `.github/workflows/`. Every PR runs: lint + format check, type check, unit + integration tests, build, E2E, dependency scan (Trivy: lockfiles + built images), secret scan (gitleaks), PR title check (commitlint). A weekly run re-checks everything.
+- Workflows in `.github/workflows/`. Every PR runs: lint + format check, type check, unit + integration tests, build, E2E, dependency scan (Trivy on the frontend lockfile), secret scan (gitleaks). Dependabot keeps dependencies and base images current.
 - Jobs are split by area (`backend`, `frontend`, `e2e`, `security`) and only run when relevant paths change. A change to the workflow runs everything.
 - CI fails if `docs/api/openapi.json` or the generated API client is out of date.
 - Cache dependencies (Maven `~/.m2`, pnpm store).
@@ -29,8 +29,3 @@ paths:
 - Workflows use least-privilege `permissions:` (default `contents: read`).
 - Secrets only via GitHub Secrets; never echo them.
 - A red CI blocks the merge. Don't disable a check to get green — fix the cause.
-
-## Git hooks
-- Installed by `pnpm install` at the repo root (simple-git-hooks + lint-staged + commitlint, all plain Node — see ADR 0004).
-- pre-commit: Prettier + ESLint on staged frontend files, Spotless on Java, gitleaks if installed. commit-msg: Conventional Commits.
-- Keep hooks fast (staged files only); the full checks belong in CI. Never skip them — fix what they report.
