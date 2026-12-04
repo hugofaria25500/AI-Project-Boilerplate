@@ -5,7 +5,7 @@ Security is not optional and not "later". These apply to every change.
 ## Secrets
 - No secrets in code, config files, tests, logs or commits. Use environment variables.
 - Only `.env.example` (with fake values) is committed. Real `.env` files are git-ignored.
-- `gitleaks` runs in CI on every push and in pre-commit when installed locally. If it flags something, rotate the secret — removing it from the code is not enough.
+- `gitleaks` runs in CI on every push. If it flags something, rotate the secret — removing it from the code is not enough.
 
 ## Authentication & authorization
 - Access token: JWT, short-lived (15 min), sent in the `Authorization: Bearer` header, kept **in memory** on the frontend (never `localStorage`).

@@ -16,8 +16,8 @@ If any value is missing, ask for it. Also ask for: display name, brand color (he
 3. **Maven:** in `backend/pom.xml` set `groupId`, `artifactId`, `name`, `description`.
 4. **Frontend:** in `frontend/package.json` set `name`; in `frontend/index.html` set `<title>`; update app name keys in `frontend/src/i18n/locales/*/common.json`.
 5. **Brand color:** update `--primary` (light and dark) and `--ring` in `frontend/src/styles/globals.css`. Check contrast of `--primary-foreground` (≥ 4.5:1).
-6. **Docker:** in `compose.yml` / `compose.prod.yml` rename the project (`name:`); in `compose.yml` also the dev DB name/user (`app`) and mirror them in `application-dev.yml`, `infra/pgadmin/servers.json` and `.env.example`.
+6. **Docker:** in `compose.yml` rename the project (`name:`) and the dev DB name/user (`app`); mirror them in `application-dev.yml` and `.env.example`.
 7. **Docs:** update `README.md` title/intro and the "Where things are" table in `CLAUDE.md`; replace example-specific text. Keep the ADRs (they still apply); add the next ADR (`docs/adr/NNNN-project-initialized.md`) "Project initialized from boilerplate" listing the chosen values.
 8. **Example feature:** ask whether to keep `project` as a reference or remove it. If removing, delete the backend package, its migration (only if the project has never been deployed), frontend feature, tests, i18n keys and E2E specs.
-9. **Verify:** `pnpm install` (root), `cd backend && ./mvnw verify`, `cd frontend && pnpm install && pnpm lint && pnpm typecheck && pnpm test`, `docker compose up -d --build --wait`, `cd frontend && pnpm e2e`, then open the app.
+9. **Verify:** `cd backend && ./mvnw verify`, `cd frontend && pnpm install && pnpm lint && pnpm typecheck && pnpm test`, `docker compose up -d --build --wait`, `cd frontend && pnpm e2e`, then open the app.
 10. Commit: `chore: initialize project <project-name> from boilerplate`.

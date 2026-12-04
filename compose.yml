@@ -65,22 +65,5 @@ services:
       timeout: 5s
       retries: 5
 
-  # Database UI, only when asked for: `docker compose --profile tools up`
-  pgadmin:
-    image: dpage/pgadmin4:9
-    profiles: [tools]
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com
-      PGADMIN_DEFAULT_PASSWORD: admin # DEV ONLY
-      PGADMIN_CONFIG_SERVER_MODE: "False"
-      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
-    volumes:
-      - ./infra/pgadmin/servers.json:/pgadmin4/servers.json:ro
-    ports:
-      - "${PGADMIN_PORT:-5050}:80"
-    depends_on:
-      db:
-        condition: service_healthy
-
 volumes:
   db-data:

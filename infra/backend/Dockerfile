@@ -5,33 +5,19 @@
 # ---- Build ----
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
-
-# Dependency manifests first, so the dependency layer is reused when only code changes.
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
-COPY config/ config/
-RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q dependency:go-offline
-
-COPY src/ src/
-# Tests run in CI (`./mvnw verify`), not in the image build.
-RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests \
-    && java -Djarmode=tools -jar target/app-*.jar extract --layers --launcher --destination extracted
+COPY . .
+# Tests run in CI (`./mvnw verify`), not in the image build. The cache mount keeps Maven downloads between builds.
+RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -q package -DskipTests && cp target/app-*.jar app.jar
 
 # ---- Runtime ----
 # Alpine JRE instead of distroless: it has `wget`, so Docker health checks work (see ADR 0004).
 FROM eclipse-temurin:25-jre-alpine
-# Install OS security fixes released after the base image was built (Trivy scans the result in CI).
+# Install OS security fixes released after the base image was built.
 RUN apk upgrade --no-cache && addgroup -S app && adduser -S -G app app
 WORKDIR /app
-
-# Spring Boot layers, least to most frequently changed (better layer caching on deploys).
-COPY --from=build /workspace/extracted/dependencies/ ./
-COPY --from=build /workspace/extracted/spring-boot-loader/ ./
-COPY --from=build /workspace/extracted/snapshot-dependencies/ ./
-COPY --from=build /workspace/extracted/application/ ./
-
+COPY --from=build /workspace/app.jar app.jar
 USER app
 EXPOSE 8080
 # Size the heap from the container memory limit.
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError"
-ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -18,7 +18,7 @@ RUN pnpm build
 # ---- Runtime ----
 # nginx-unprivileged runs as a non-root user and listens on 8080. Mainline (1.31) gets security fixes first.
 FROM nginxinc/nginx-unprivileged:1.31-alpine
-# Install OS security fixes released after the base image was built (Trivy scans the result in CI).
+# Install OS security fixes released after the base image was built.
 USER root
 RUN apk upgrade --no-cache
 USER 101
