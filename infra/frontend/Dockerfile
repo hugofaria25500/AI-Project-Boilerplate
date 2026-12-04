@@ -3,7 +3,7 @@
 # Stage 1 builds the static SPA with Node; stage 2 serves it with nginx as a non-root user.
 
 # ---- Build ----
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 # pnpm version comes from "packageManager" in package.json.
 RUN corepack enable
